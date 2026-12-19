@@ -23,18 +23,20 @@ build is attested, so a copy built elsewhere cannot sign in.
   | `releases.win.json` / `RELEASES` | the app's built-in updater |
 
   macOS files (`.dmg` / `.pkg`) are added here once the Mac build ships.
-- The release body is shown as the release notes in the Community Hub.
+- The release body is one line (the title); the full notes are posted to the Community Hub.
 
 ## Publishing
 
 From the `aemous` repository (Git Bash):
 
 ```bash
-prism/scripts/publish.sh <version> [--notes-file notes.md]
+scripts/upgrade-prism.sh <version> --publish [--notes-file notes.md]
 ```
 
-The script builds the release, signs it, packs it with Velopack, creates the
-release here, and posts the notes to the Community Hub. It targets this repo by
+The script (same flags as upgrade-firefox.sh / upgrade-chromium.sh) bumps the
+version, builds, signs, packs with Velopack, creates the release here, and posts
+the notes to the Community Hub. A version bump pushed to the aemous repo's main
+also releases through its `release-prism.yml` workflow. It targets this repo by
 default; `BROWSER_RELEASES_REPO_PRISM` overrides the destination for the server.
 
 ## Consumers
